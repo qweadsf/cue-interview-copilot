@@ -280,17 +280,17 @@ function renderResume() {
 
 // ---------- Settings ----------
 const SLOT_INFO = {
-  chat: { title: 'Answers & chat (LLM)', presets: ['claude', 'bridge', 'groq', 'gemini', 'openai', 'ollama', 'custom'], field: 'chat' },
-  stt: { title: 'Transcription (speech-to-text)', presets: ['local', 'groq', 'openai', 'custom'], field: 'stt' },
-  vision: { title: 'Screenshot reading (vision model)', presets: ['claude', 'bridge', 'gemini', 'openai', 'ollama', 'custom'], field: 'vision' },
+  chat: { title: 'Answers & chat (LLM)', presets: ['freellm', 'claude', 'bridge', 'groq', 'gemini', 'openai', 'ollama', 'custom'], field: 'chat' },
+  stt: { title: 'Transcription (speech-to-text)', presets: ['freellm', 'groq', 'openai', 'custom', 'local'], field: 'stt' },
+  vision: { title: 'Screenshot reading (vision model)', presets: ['freellm', 'claude', 'bridge', 'gemini', 'openai', 'ollama', 'custom'], field: 'vision' },
 };
 
 function renderSettings() {
   $view.innerHTML = `
-    <div class="head"><div><h1>Settings</h1><p>Defaults need no API keys: Claude through your Claude plan, and Whisper on your own GPU.</p></div>
+    <div class="head"><div><h1>Settings</h1><p>Defaults use your FreeLLM key in the cloud, so nothing runs on your GPU. Enter the base URL and key once; the other two sections reuse them.</p></div>
       <button class="btn primary" id="save">Save settings</button></div>
     <div class="card prose" style="font-size:13.5px">
-      <b>Fastest setup (default):</b> Answers and screenshots use <b>Claude</b> through the Claude Code app already signed in on this PC; transcription runs <b>Whisper on your GPU</b> – offline, unlimited, no key.<br/>
+      <b>No-GPU setup (default):</b> answers, screenshots and transcription all go to your <b>FreeLLM</b> endpoint. If it has no speech-to-text, set only Transcription to Groq (free key). <b>Local Whisper</b> stays available but is the only option that uses your GPU.<br/>
       <b>Optional:</b> a free <a href="https://console.groq.com/keys" target="_blank">Groq key</a> or <a href="https://aistudio.google.com/apikey" target="_blank">Gemini key</a> works too – pick the provider and paste it.
     </div>
     ${Object.keys(SLOT_INFO).map(slotCard).join('')}

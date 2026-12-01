@@ -12,13 +12,15 @@ const PRESETS = {
   openai: { label: 'OpenAI', baseUrl: 'https://api.openai.com/v1', chat: 'gpt-4o-mini', vision: 'gpt-4o-mini', stt: 'whisper-1' },
   ollama: { label: 'Ollama (local, free)', baseUrl: 'http://localhost:11434/v1', chat: 'llama3.1', vision: 'llava' },
   bridge: { label: 'Claude bridge (local, uses your Claude plan)', baseUrl: 'http://127.0.0.1:8821/v1', chat: 'claude-haiku-4-5', vision: 'claude-haiku-4-5' },
+  freellm: { label: 'FreeLLM (your key, OpenAI-compatible, no GPU)', baseUrl: '', chat: 'auto', vision: 'auto', stt: 'whisper-large-v3-turbo' },
   custom: { label: 'Custom OpenAI-compatible', baseUrl: '' },
 };
 
 const DEFAULT_SETTINGS = {
-  chat: { preset: 'claude', baseUrl: 'local', apiKey: '', model: PRESETS.claude.chat },
-  vision: { preset: 'claude', baseUrl: 'local', apiKey: '', model: PRESETS.claude.vision },
-  stt: { preset: 'local', baseUrl: 'local', apiKey: '', model: PRESETS.local.stt },
+  // Cloud defaults: nothing runs on the GPU. Paste the same FreeLLM key once; the other slots borrow it.
+  chat: { preset: 'freellm', baseUrl: '', apiKey: '', model: PRESETS.freellm.chat },
+  vision: { preset: 'freellm', baseUrl: '', apiKey: '', model: PRESETS.freellm.vision },
+  stt: { preset: 'freellm', baseUrl: '', apiKey: '', model: PRESETS.freellm.stt },
   autoAnswer: true,
   meetingDetect: true,
   transcribeMic: true,
