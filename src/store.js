@@ -20,7 +20,7 @@ const DEFAULT_SETTINGS = {
   // Cloud defaults: nothing runs on the GPU. Paste the same FreeLLM key once; the other slots borrow it.
   chat: { preset: 'freellm', baseUrl: '', apiKey: '', model: PRESETS.freellm.chat },
   vision: { preset: 'freellm', baseUrl: '', apiKey: '', model: PRESETS.freellm.vision },
-  stt: { preset: 'freellm', baseUrl: '', apiKey: '', model: PRESETS.freellm.stt },
+  stt: { preset: 'groq', baseUrl: PRESETS.groq.baseUrl, apiKey: '', model: PRESETS.groq.stt },
   autoAnswer: true,
   meetingDetect: true,
   transcribeMic: true,

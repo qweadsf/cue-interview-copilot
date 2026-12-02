@@ -290,7 +290,7 @@ function renderSettings() {
     <div class="head"><div><h1>Settings</h1><p>Defaults use your FreeLLM key in the cloud, so nothing runs on your GPU. Enter the base URL and key once; the other two sections reuse them.</p></div>
       <button class="btn primary" id="save">Save settings</button></div>
     <div class="card prose" style="font-size:13.5px">
-      <b>No-GPU setup (default):</b> answers, screenshots and transcription all go to your <b>FreeLLM</b> endpoint. If it has no speech-to-text, set only Transcription to Groq (free key). <b>Local Whisper</b> stays available but is the only option that uses your GPU.<br/>
+      <b>No-GPU setup (default):</b> answers and screenshots go to your <b>FreeLLM</b> endpoint, and transcription goes to <b>Groq</b> (free key from console.groq.com/keys, paste it under Transcription). <b>Local Whisper</b> stays available but is the only option that uses your GPU.<br/>
       <b>Optional:</b> a free <a href="https://console.groq.com/keys" target="_blank">Groq key</a> or <a href="https://aistudio.google.com/apikey" target="_blank">Gemini key</a> works too – pick the provider and paste it.
     </div>
     ${Object.keys(SLOT_INFO).map(slotCard).join('')}
