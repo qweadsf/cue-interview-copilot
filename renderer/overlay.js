@@ -152,8 +152,10 @@ function showPartial(who, text) {
 function makeCloudSegmenter(stream, who, onLevel) {
   let queue = Promise.resolve();
   let prevText = '';
+  // The interviewer's question is cut a little sooner after they stop talking, so the answer starts earlier.
   const seg = new CueAudio.Segmenter(stream, {
     onLevel,
+    silenceMs: who === 'Them' ? 700 : 900,
     onSegment: (blob) => {
       const ts = Date.now();
       const pending = addPending(who);
